@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding menu selection</title>
+<style>
+:root{--leaf:#2E5E3A;--leafdk:#1C3D25;--leaflt:#EAF0E6;--tur:#C8891C;--turlt:#FBF2DF;
+--tam:#6B4A2F;--paper:#FCFAF4;--ink:#241F18;--mute:#6E6558;--line:#DFD8C8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);
+font:400 17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Kannada",sans-serif}
+.wrap{max-width:640px;margin:0 auto}
+header{background:var(--leaf);color:#fff;padding:20px 18px 22px}
+header h1{margin:0;font:500 22px/1.25 Georgia,"Times New Roman",serif}
+header p{margin:6px 0 0;font-size:14px;opacity:.85}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 18px}
+label.fld{display:block;font-size:14px;color:var(--mute);margin-bottom:5px}
+select,input[type=number]{width:100%;font-size:17px;padding:12px;border:1px solid var(--line);
+border-radius:9px;background:#fff;color:var(--ink);font-family:inherit;-webkit-appearance:menulist}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+h2{margin:26px 18px 8px;font:500 18px/1.3 Georgia,serif;color:var(--leafdk);
+padding-left:12px;border-left:5px solid var(--tur)}
+.hint{margin:0 18px 10px;font-size:13.5px;color:var(--mute)}
+ul{list-style:none;margin:0 18px;padding:0;border:1px solid var(--line);border-radius:12px;
+overflow:hidden;background:#fff}
+li{border-bottom:1px solid var(--line)}
+li:last-child{border-bottom:0}
+li label{display:flex;align-items:center;gap:13px;padding:13px 15px;cursor:pointer}
+li input{width:23px;height:23px;flex:none;accent-color:var(--leaf)}
+.nm{flex:1}.pr{font-size:13px;color:var(--mute);white-space:nowrap}
+.pr.paid{color:var(--tam);font-weight:500}
+.cnt{float:right;font:400 13px/1.3 -apple-system,sans-serif;color:var(--tur);
+background:var(--turlt);padding:3px 9px;border-radius:20px}
+#tot{background:#fff;border-top:2px solid var(--leaf);padding:14px 18px 18px;margin-top:26px}
+.row{display:flex;justify-content:space-between;font-size:15px;padding:2px 0}
+.row.big{font-size:20px;font-weight:500;color:var(--leafdk);border-top:1px solid var(--line);
+margin-top:6px;padding-top:8px}
+button{width:100%;margin-top:11px;padding:15px;font:500 17px inherit;background:var(--leaf);
+color:#fff;border:0;border-radius:10px;font-family:inherit}
+#out{width:100%;margin-top:11px;padding:11px;font:400 14px/1.5 ui-monospace,monospace;
+border:1px solid var(--line);border-radius:9px;height:160px;background:var(--paper);color:var(--ink)}
+.note{margin:18px;padding:14px;background:var(--turlt);border-radius:10px;font-size:14.5px;color:var(--tam)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--tur);outline-offset:2px}
+</style></head><body><div class="wrap">
+<header><h1>Wedding menu selection</h1>
+<p>Roti Ghar &middot; Upahara Darshini &middot; tick what you want</p></header>
+<div class="panel">
+<label class="fld" for="ses">Which meal</label>
+<select id="ses">
+<option value="0">24th morning</option>
+<option value="1">24th lunch</option>
+<option value="2">24th evening snacks</option>
+<option value="3">24th reception</option>
+<option value="4">25th breakfast</option>
+<option value="5">25th lunch</option>
+</select><div class="two"><div><label class="fld" for="pkg">Package</label><select id="pkg">
+<option value="0">Not booked</option>
+<option value="1">Juice only — ₹30</option>
+<option value="2">Breakfast basic — ₹160</option>
+<option value="3">Corporate breakfast — ₹180</option>
+<option value="4">Snacks — ₹180</option>
+<option value="5">Chats — ₹180</option>
+<option value="6">Hi-tea — ₹180</option>
+<option value="7">Breakfast — ₹230</option>
+<option value="8">Breakfast, pick your own — ₹250</option>
+<option value="9">Combined breakfast — ₹250</option>
+<option value="10">Breakfast, north and south — ₹300</option>
+<option value="11">South Indian leaf lunch — ₹350</option>
+<option value="12">South Indian buffet — ₹350</option>
+<option value="13">Corporate lunch — ₹400</option>
+<option value="14">North Indian buffet — ₹430</option>
+<option value="15">Marriage menu 1 lunch — ₹440</option>
+<option value="16">Marriage menu 2 lunch — ₹450</option>
+<option value="17">Leaf lunch, south rice — ₹460</option>
+<option value="18">Leaf lunch, Mangalore — ₹480</option>
+<option value="19">Leaf lunch, Jolada Rotti — ₹480</option>
+<option value="20">Marriage menu 4 — ₹490</option>
+<option value="21">Plantain leaf lunch — ₹540</option>
+<option value="22">Marriage menu 2 dinner — ₹550</option>
+<option value="23">North and south buffet 1 — ₹550</option>
+<option value="24">Mangalore traditional — ₹580</option>
+<option value="25">South Indian traditional — ₹600</option>
+<option value="26">Grand Buffet 1 — ₹750</option>
+<option value="27">Grand Buffet south and north — ₹800</option>
+<option value="28">Grand Buffet 2 — ₹850</option>
+<option value="29">Grand Buffet 3 — ₹950</option>
+</select></div><div><label class="fld" for="gno">How many guests</label>
+<input id="gno" type="number" min="0" step="1" value="400"></div></div></div>
+<div class="note">Dishes are included in the package price — tick as many as you like and the caterer will confirm how many they allow. Only items showing a rupee amount cost extra per plate.</div>
+<h2>Welcome drinks<span class="cnt" id="c0">0</span></h2>
+<p class="hint">Juice and milkshake cost extra per plate</p>
+<ul>
+<li><label><input type="checkbox" data-s="0" data-p="30" data-n="Watermelon juice"><span class="nm">Watermelon juice</span><span class="pr paid">+₹30</span></label></li>
+<li><label><input type="checkbox" data-s="0" data-p="30" data-n="Pineapple juice"><span class="nm">Pineapple juice</span><span class="pr paid">+₹30</span></label></li>
+<li><label><input type="checkbox" data-s="0" data-p="30" data-n="Pudhina lime juice"><span class="nm">Pudhina lime juice</span><span class="pr paid">+₹30</span></label></li>
+<li><label><input type="checkbox" data-s="0" data-p="30" data-n="Pulpy grape juice"><span class="nm">Pulpy grape juice</span><span class="pr paid">+₹30</span></label></li>
+<li><label><input type="checkbox" data-s="0" data-p="30" data-n="Grape juice"><span class="nm">Grape juice</span><span class="pr paid">+₹30</span></label></li>
+<li><label><input type="checkbox" data-s="0" data-p="30" data-n="Lemon juice"><span class="nm">Lemon juice</span><span class="pr paid">+₹30</span></label></li>
+<li><label><input type="checkbox" data-s="0" data-p="30" data-n="Kokam juice"><span class="nm">Kokam juice</span><span class="pr paid">+₹30</span></label></li>
+<li><label><input type="checkbox" data-s="0" data-p="45" data-n="Vanilla milkshake"><span class="nm">Vanilla milkshake</span><span class="pr paid">+₹45</span></label></li>
+<li><label><input type="checkbox" data-s="0" data-p="45" data-n="Mango milkshake"><span class="nm">Mango milkshake</span><span class="pr paid">+₹45</span></label></li>
+<li><label><input type="checkbox" data-s="0" data-p="45" data-n="Chocolate milkshake"><span class="nm">Chocolate milkshake</span><span class="pr paid">+₹45</span></label></li>
+<li><label><input type="checkbox" data-s="0" data-p="45" data-n="Litchi milkshake"><span class="nm">Litchi milkshake</span><span class="pr paid">+₹45</span></label></li>
+<li><label><input type="checkbox" data-s="0" data-p="45" data-n="Strawberry milkshake"><span class="nm">Strawberry milkshake</span><span class="pr paid">+₹45</span></label></li>
+<li><label><input type="checkbox" data-s="0" data-p="45" data-n="Pista milkshake"><span class="nm">Pista milkshake</span><span class="pr paid">+₹45</span></label></li>
+<li><label><input type="checkbox" data-s="0" data-p="45" data-n="Navrathna milkshake"><span class="nm">Navrathna milkshake</span><span class="pr paid">+₹45</span></label></li>
+<li><label><input type="checkbox" data-s="0" data-p="45" data-n="Elachi fruit punch"><span class="nm">Elachi fruit punch</span><span class="pr paid">+₹45</span></label></li>
+<li><label><input type="checkbox" data-s="0" data-p="0" data-n="Tender coconut"><span class="nm">Tender coconut</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="0" data-p="0" data-n="Badam milk"><span class="nm">Badam milk</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="0" data-p="0" data-n="Cold badam milk"><span class="nm">Cold badam milk</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="0" data-p="0" data-n="Butter milk"><span class="nm">Butter milk</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="0" data-p="0" data-n="Coffee or tea"><span class="nm">Coffee or tea</span><span class="pr">included</span></label></li>
+</ul>
+<h2>Idly<span class="cnt" id="c1">0</span></h2>
+<ul>
+<li><label><input type="checkbox" data-s="1" data-p="0" data-n="Regular idly"><span class="nm">Regular idly</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="1" data-p="0" data-n="Mallige idly"><span class="nm">Mallige idly</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="1" data-p="0" data-n="Button idly"><span class="nm">Button idly</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="1" data-p="0" data-n="Tatte idly"><span class="nm">Tatte idly</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="1" data-p="0" data-n="Sponge tatte idly"><span class="nm">Sponge tatte idly</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="1" data-p="0" data-n="Masala tatte idly"><span class="nm">Masala tatte idly</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="1" data-p="0" data-n="Rava idly"><span class="nm">Rava idly</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="1" data-p="0" data-n="Sabbakki idly"><span class="nm">Sabbakki idly</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="1" data-p="0" data-n="Avarekalu idly"><span class="nm">Avarekalu idly</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="1" data-p="0" data-n="Green peas tatte idly"><span class="nm">Green peas tatte idly</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="1" data-p="0" data-n="Mangalore cup idly"><span class="nm">Mangalore cup idly</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="1" data-p="0" data-n="Selam idly"><span class="nm">Selam idly</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="1" data-p="0" data-n="Masala idly"><span class="nm">Masala idly</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="1" data-p="0" data-n="Kadabu"><span class="nm">Kadabu</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="1" data-p="0" data-n="Malnad kadabu"><span class="nm">Malnad kadabu</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="1" data-p="0" data-n="Kotte kadabu"><span class="nm">Kotte kadabu</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="1" data-p="0" data-n="Paddu (guliyappa)"><span class="nm">Paddu (guliyappa)</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="1" data-p="0" data-n="Fried podi idly"><span class="nm">Fried podi idly</span><span class="pr">included</span></label></li>
+</ul>
+<h2>Dosa<span class="cnt" id="c2">0</span></h2>
+<ul>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Masala dosa"><span class="nm">Masala dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Baby masala dosa"><span class="nm">Baby masala dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Mini masala dosa"><span class="nm">Mini masala dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Ghee masala dosa"><span class="nm">Ghee masala dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Rava masala dosa"><span class="nm">Rava masala dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Plain dosa"><span class="nm">Plain dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Rava dosa"><span class="nm">Rava dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Rava onion dosa"><span class="nm">Rava onion dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Onion dosa"><span class="nm">Onion dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Set dosa"><span class="nm">Set dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Sagu dosa"><span class="nm">Sagu dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Sponge dosa"><span class="nm">Sponge dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Open dosa"><span class="nm">Open dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Neer dosa"><span class="nm">Neer dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Uddin dosa with butter"><span class="nm">Uddin dosa with butter</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Cheese dosa"><span class="nm">Cheese dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Veg dosa"><span class="nm">Veg dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Tomato dosa"><span class="nm">Tomato dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Menthya dosa"><span class="nm">Menthya dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Ragi dosa"><span class="nm">Ragi dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Avarekalu dosa"><span class="nm">Avarekalu dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Pineapple dosa"><span class="nm">Pineapple dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Kali dosa"><span class="nm">Kali dosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="2" data-p="0" data-n="Apam with coconut milk"><span class="nm">Apam with coconut milk</span><span class="pr">included</span></label></li>
+</ul>
+<h2>Roti and bread<span class="cnt" id="c3">0</span></h2>
+<ul>
+<li><label><input type="checkbox" data-s="3" data-p="0" data-n="Poori"><span class="nm">Poori</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="3" data-p="0" data-n="Akki rotti"><span class="nm">Akki rotti</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="3" data-p="0" data-n="Jolada rotti"><span class="nm">Jolada rotti</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="3" data-p="0" data-n="Phulka"><span class="nm">Phulka</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="3" data-p="0" data-n="Chapati"><span class="nm">Chapati</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="3" data-p="0" data-n="Methi chapati"><span class="nm">Methi chapati</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="3" data-p="0" data-n="Tandoori roti"><span class="nm">Tandoori roti</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="3" data-p="0" data-n="Rumali roti"><span class="nm">Rumali roti</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="3" data-p="0" data-n="Kulcha"><span class="nm">Kulcha</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="3" data-p="0" data-n="Nan"><span class="nm">Nan</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="3" data-p="0" data-n="Chana batura"><span class="nm">Chana batura</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="3" data-p="0" data-n="Puri with sagu"><span class="nm">Puri with sagu</span><span class="pr">included</span></label></li>
+</ul>
+<h2>Vada, bonda and bajji<span class="cnt" id="c4">0</span></h2>
+<ul>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Uddin vada"><span class="nm">Uddin vada</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Masala vada"><span class="nm">Masala vada</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Maddur vada"><span class="nm">Maddur vada</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Rava vada"><span class="nm">Rava vada</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Mosaru vada"><span class="nm">Mosaru vada</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Curd vada"><span class="nm">Curd vada</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Ambode"><span class="nm">Ambode</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Veg bonda"><span class="nm">Veg bonda</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Alu bonda"><span class="nm">Alu bonda</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Corn bonda"><span class="nm">Corn bonda</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Onion bonda"><span class="nm">Onion bonda</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Mysore bonda"><span class="nm">Mysore bonda</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Bonda soup"><span class="nm">Bonda soup</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Balekayi bajji"><span class="nm">Balekayi bajji</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Capsicum bajji"><span class="nm">Capsicum bajji</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Chilli bajji"><span class="nm">Chilli bajji</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Mangalore bajji"><span class="nm">Mangalore bajji</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Onion pakoda"><span class="nm">Onion pakoda</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Pudi pakoda"><span class="nm">Pudi pakoda</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Corn pakoda"><span class="nm">Corn pakoda</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Samosa"><span class="nm">Samosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Onion samosa"><span class="nm">Onion samosa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Kachori"><span class="nm">Kachori</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Veg cutlet"><span class="nm">Veg cutlet</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="4" data-p="0" data-n="Mangalore buns"><span class="nm">Mangalore buns</span><span class="pr">included</span></label></li>
+</ul>
+<h2>Rice and biryani<span class="cnt" id="c5">0</span></h2>
+<ul>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Veg biryani"><span class="nm">Veg biryani</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Mushroom biryani"><span class="nm">Mushroom biryani</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Handi biryani"><span class="nm">Handi biryani</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Kolhapuri biryani"><span class="nm">Kolhapuri biryani</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Mughalai biryani"><span class="nm">Mughalai biryani</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Spanish biryani"><span class="nm">Spanish biryani</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Alu dum biryani"><span class="nm">Alu dum biryani</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Pot biryani"><span class="nm">Pot biryani</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Veg palao"><span class="nm">Veg palao</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="White palao"><span class="nm">White palao</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Peas palao"><span class="nm">Peas palao</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Sabji palao"><span class="nm">Sabji palao</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Tava palao"><span class="nm">Tava palao</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Dum palao"><span class="nm">Dum palao</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Menthya palao"><span class="nm">Menthya palao</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Bisi bele bath"><span class="nm">Bisi bele bath</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Vangi bath"><span class="nm">Vangi bath</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Khara bath"><span class="nm">Khara bath</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Chow chow bath"><span class="nm">Chow chow bath</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Lemon rice"><span class="nm">Lemon rice</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Puliyogare"><span class="nm">Puliyogare</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Jeera rice"><span class="nm">Jeera rice</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Ghee rice"><span class="nm">Ghee rice</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Coconut rice"><span class="nm">Coconut rice</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Pudina rice bath"><span class="nm">Pudina rice bath</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Avarekalu rice bath"><span class="nm">Avarekalu rice bath</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Tomato rice bath"><span class="nm">Tomato rice bath</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Avalakki bath"><span class="nm">Avalakki bath</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="White rice"><span class="nm">White rice</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Curd rice"><span class="nm">Curd rice</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Pongal"><span class="nm">Pongal</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Madras pongal"><span class="nm">Madras pongal</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Sweet pongal"><span class="nm">Sweet pongal</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="5" data-p="0" data-n="Gatti pongal"><span class="nm">Gatti pongal</span><span class="pr">included</span></label></li>
+</ul>
+<h2>Payasa<span class="cnt" id="c6">0</span></h2>
+<ul>
+<li><label><input type="checkbox" data-s="6" data-p="0" data-n="Godhi payasa"><span class="nm">Godhi payasa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="6" data-p="0" data-n="Shavige payasa"><span class="nm">Shavige payasa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="6" data-p="0" data-n="Sabbakki payasa"><span class="nm">Sabbakki payasa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="6" data-p="0" data-n="Hesarubele payasa"><span class="nm">Hesarubele payasa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="6" data-p="0" data-n="Kadlebele payasa"><span class="nm">Kadlebele payasa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="6" data-p="0" data-n="Mango payasa"><span class="nm">Mango payasa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="6" data-p="0" data-n="Akki payasa"><span class="nm">Akki payasa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="6" data-p="0" data-n="Macroni payasa"><span class="nm">Macroni payasa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="6" data-p="0" data-n="Rava payasa"><span class="nm">Rava payasa</span><span class="pr">included</span></label></li>
+</ul>
+<h2>Kosambari<span class="cnt" id="c7">0</span></h2>
+<ul>
+<li><label><input type="checkbox" data-s="7" data-p="0" data-n="Hesaru bele kosambari"><span class="nm">Hesaru bele kosambari</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="7" data-p="0" data-n="Kadle bele kosambari"><span class="nm">Kadle bele kosambari</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="7" data-p="0" data-n="Southekai kosambari"><span class="nm">Southekai kosambari</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="7" data-p="0" data-n="Corn kosambari"><span class="nm">Corn kosambari</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="7" data-p="0" data-n="Corn dalimbe kosambari"><span class="nm">Corn dalimbe kosambari</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="7" data-p="0" data-n="Sprouts kosambari"><span class="nm">Sprouts kosambari</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="7" data-p="0" data-n="Molake kalu kosambari"><span class="nm">Molake kalu kosambari</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="7" data-p="0" data-n="Ground nut kosambari"><span class="nm">Ground nut kosambari</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="7" data-p="0" data-n="Channa usli kosambari"><span class="nm">Channa usli kosambari</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="7" data-p="0" data-n="Congress kosambari"><span class="nm">Congress kosambari</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="7" data-p="0" data-n="Fruits kosambari"><span class="nm">Fruits kosambari</span><span class="pr">included</span></label></li>
+</ul>
+<h2>Palya<span class="cnt" id="c8">0</span></h2>
+<ul>
+<li><label><input type="checkbox" data-s="8" data-p="0" data-n="Alu palya"><span class="nm">Alu palya</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="8" data-p="0" data-n="Gobi palya"><span class="nm">Gobi palya</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="8" data-p="0" data-n="Alu gobi palya"><span class="nm">Alu gobi palya</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="8" data-p="0" data-n="Thondekai palya"><span class="nm">Thondekai palya</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="8" data-p="0" data-n="Thondekai kaju palya"><span class="nm">Thondekai kaju palya</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="8" data-p="0" data-n="Suvarnagadde (yam) palya"><span class="nm">Suvarnagadde (yam) palya</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="8" data-p="0" data-n="Cabbage palya"><span class="nm">Cabbage palya</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="8" data-p="0" data-n="Beetroot palya"><span class="nm">Beetroot palya</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="8" data-p="0" data-n="Beans palya"><span class="nm">Beans palya</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="8" data-p="0" data-n="Carrot beans palya"><span class="nm">Carrot beans palya</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="8" data-p="0" data-n="Navilu kosu palya"><span class="nm">Navilu kosu palya</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="8" data-p="0" data-n="Alasande palya"><span class="nm">Alasande palya</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="8" data-p="0" data-n="Jackfruit (kadagi) palya"><span class="nm">Jackfruit (kadagi) palya</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="8" data-p="0" data-n="Bhendi fry"><span class="nm">Bhendi fry</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="8" data-p="0" data-n="Usali"><span class="nm">Usali</span><span class="pr">included</span></label></li>
+</ul>
+<h2>Sambar, rasam and huli<span class="cnt" id="c9">0</span></h2>
+<ul>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Vegetable sambar"><span class="nm">Vegetable sambar</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Nuggekai sambar"><span class="nm">Nuggekai sambar</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Badanekai sambar"><span class="nm">Badanekai sambar</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Southekai sambar"><span class="nm">Southekai sambar</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Thondekai sambar"><span class="nm">Thondekai sambar</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Bendekayi sambar"><span class="nm">Bendekayi sambar</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Balekayi sambar"><span class="nm">Balekayi sambar</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Avarekal sambar"><span class="nm">Avarekal sambar</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Soppu sambar"><span class="nm">Soppu sambar</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Carrot beans sambar"><span class="nm">Carrot beans sambar</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Bele sambar"><span class="nm">Bele sambar</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Sprouts sambar"><span class="nm">Sprouts sambar</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Small onion sambar"><span class="nm">Small onion sambar</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Madras rasam"><span class="nm">Madras rasam</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Mysore rasam"><span class="nm">Mysore rasam</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Mangalore rasam"><span class="nm">Mangalore rasam</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Tomato rasam"><span class="nm">Tomato rasam</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Pepper rasam"><span class="nm">Pepper rasam</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Jirige rasam"><span class="nm">Jirige rasam</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Andhra rasam"><span class="nm">Andhra rasam</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Tove"><span class="nm">Tove</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Andhra pappu"><span class="nm">Andhra pappu</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Southekai huli"><span class="nm">Southekai huli</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Majjige huli"><span class="nm">Majjige huli</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Pineapple gojju"><span class="nm">Pineapple gojju</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Shunti thambuli"><span class="nm">Shunti thambuli</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="9" data-p="0" data-n="Kerala avil"><span class="nm">Kerala avil</span><span class="pr">included</span></label></li>
+</ul>
+<h2>Curry and gravy<span class="cnt" id="c10">0</span></h2>
+<ul>
+<li><label><input type="checkbox" data-s="10" data-p="0" data-n="Veg kurma"><span class="nm">Veg kurma</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="10" data-p="0" data-n="Veg shahi kurma"><span class="nm">Veg shahi kurma</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="10" data-p="0" data-n="Sagu"><span class="nm">Sagu</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="10" data-p="0" data-n="MTR sagu"><span class="nm">MTR sagu</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="10" data-p="0" data-n="Yengai masala"><span class="nm">Yengai masala</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="10" data-p="0" data-n="Paneer butter masala"><span class="nm">Paneer butter masala</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="10" data-p="0" data-n="Alu paneer butter masala"><span class="nm">Alu paneer butter masala</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="10" data-p="0" data-n="Kaju paneer butter masala"><span class="nm">Kaju paneer butter masala</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="10" data-p="0" data-n="Veg butter masala"><span class="nm">Veg butter masala</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="10" data-p="0" data-n="Palak paneer"><span class="nm">Palak paneer</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="10" data-p="0" data-n="Corn capsicum masala"><span class="nm">Corn capsicum masala</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="10" data-p="0" data-n="Baby corn masala"><span class="nm">Baby corn masala</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="10" data-p="0" data-n="Green peas masala"><span class="nm">Green peas masala</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="10" data-p="0" data-n="Alu jeera dry"><span class="nm">Alu jeera dry</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="10" data-p="0" data-n="Veg pepper masala"><span class="nm">Veg pepper masala</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="10" data-p="0" data-n="Tava sabji"><span class="nm">Tava sabji</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="10" data-p="0" data-n="Dal tadka"><span class="nm">Dal tadka</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="10" data-p="0" data-n="Black dal"><span class="nm">Black dal</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="10" data-p="0" data-n="Vada curry"><span class="nm">Vada curry</span><span class="pr">included</span></label></li>
+</ul>
+<h2>Soup<span class="cnt" id="c11">0</span></h2>
+<ul>
+<li><label><input type="checkbox" data-s="11" data-p="0" data-n="Tomato soup"><span class="nm">Tomato soup</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="11" data-p="0" data-n="Sweet corn soup"><span class="nm">Sweet corn soup</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="11" data-p="0" data-n="Coriander soup"><span class="nm">Coriander soup</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="11" data-p="0" data-n="Baby corn soup"><span class="nm">Baby corn soup</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="11" data-p="0" data-n="Veg manchow soup"><span class="nm">Veg manchow soup</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="11" data-p="0" data-n="Hot and sour soup"><span class="nm">Hot and sour soup</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="11" data-p="0" data-n="Veg clear soup"><span class="nm">Veg clear soup</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="11" data-p="0" data-n="Mushroom cream soup"><span class="nm">Mushroom cream soup</span><span class="pr">included</span></label></li>
+</ul>
+<h2>Starters<span class="cnt" id="c12">0</span></h2>
+<ul>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Gobi manchurian"><span class="nm">Gobi manchurian</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Gobi 65"><span class="nm">Gobi 65</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Baby corn manchurian"><span class="nm">Baby corn manchurian</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Baby corn 65"><span class="nm">Baby corn 65</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Baby corn lollipop"><span class="nm">Baby corn lollipop</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Paneer manchurian"><span class="nm">Paneer manchurian</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Paneer 65"><span class="nm">Paneer 65</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Paneer tikka"><span class="nm">Paneer tikka</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Mushroom manchurian"><span class="nm">Mushroom manchurian</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Mushroom 65"><span class="nm">Mushroom 65</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Veg manchurian"><span class="nm">Veg manchurian</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Spanish manchurian"><span class="nm">Spanish manchurian</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Thai dry baby corn"><span class="nm">Thai dry baby corn</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Thai paneer"><span class="nm">Thai paneer</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Chilli crispy veg"><span class="nm">Chilli crispy veg</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Finger chips"><span class="nm">Finger chips</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Sweet corn cheese balls"><span class="nm">Sweet corn cheese balls</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Kaju fry"><span class="nm">Kaju fry</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Kaju pepper dry"><span class="nm">Kaju pepper dry</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Badam fry"><span class="nm">Badam fry</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Dubai dates"><span class="nm">Dubai dates</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Paneer jamoon"><span class="nm">Paneer jamoon</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Mini horlicks burfi"><span class="nm">Mini horlicks burfi</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="12" data-p="0" data-n="Mini ice cream burfi"><span class="nm">Mini ice cream burfi</span><span class="pr">included</span></label></li>
+</ul>
+<h2>Chats<span class="cnt" id="c13">0</span></h2>
+<ul>
+<li><label><input type="checkbox" data-s="13" data-p="0" data-n="Pani puri"><span class="nm">Pani puri</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="13" data-p="0" data-n="Masala puri"><span class="nm">Masala puri</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="13" data-p="0" data-n="Bhel puri"><span class="nm">Bhel puri</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="13" data-p="0" data-n="Sev puri"><span class="nm">Sev puri</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="13" data-p="0" data-n="Dahi puri"><span class="nm">Dahi puri</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="13" data-p="0" data-n="Alu puri"><span class="nm">Alu puri</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="13" data-p="0" data-n="Papdi chat"><span class="nm">Papdi chat</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="13" data-p="0" data-n="Samosa masala"><span class="nm">Samosa masala</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="13" data-p="0" data-n="Pav bhaji"><span class="nm">Pav bhaji</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="13" data-p="0" data-n="Masala pav"><span class="nm">Masala pav</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="13" data-p="0" data-n="Vada pav"><span class="nm">Vada pav</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="13" data-p="0" data-n="Dabeli"><span class="nm">Dabeli</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="13" data-p="0" data-n="Dhokla"><span class="nm">Dhokla</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="13" data-p="0" data-n="Alu tikki"><span class="nm">Alu tikki</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="13" data-p="0" data-n="Dahi tikki"><span class="nm">Dahi tikki</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="13" data-p="0" data-n="Churumuri"><span class="nm">Churumuri</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="13" data-p="0" data-n="Sweet corn churumuri"><span class="nm">Sweet corn churumuri</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="13" data-p="0" data-n="Pineapple churumuri"><span class="nm">Pineapple churumuri</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="13" data-p="0" data-n="Bun masala"><span class="nm">Bun masala</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="13" data-p="0" data-n="Curd bundi"><span class="nm">Curd bundi</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="13" data-p="0" data-n="Curd congress"><span class="nm">Curd congress</span><span class="pr">included</span></label></li>
+</ul>
+<h2>Chinese<span class="cnt" id="c14">0</span></h2>
+<ul>
+<li><label><input type="checkbox" data-s="14" data-p="0" data-n="Veg fried rice"><span class="nm">Veg fried rice</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="14" data-p="0" data-n="Shezwan fried rice"><span class="nm">Shezwan fried rice</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="14" data-p="0" data-n="Hong kong fried rice"><span class="nm">Hong kong fried rice</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="14" data-p="0" data-n="Singapore fried rice"><span class="nm">Singapore fried rice</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="14" data-p="0" data-n="Veg noodles"><span class="nm">Veg noodles</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="14" data-p="0" data-n="Hakka noodles"><span class="nm">Hakka noodles</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="14" data-p="0" data-n="Veg rice noodles"><span class="nm">Veg rice noodles</span><span class="pr">included</span></label></li>
+</ul>
+<h2>Sweets<span class="cnt" id="c15">0</span></h2>
+<ul>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Badam halwa"><span class="nm">Badam halwa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Kashi halwa"><span class="nm">Kashi halwa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Carrot halwa"><span class="nm">Carrot halwa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Bombay halwa"><span class="nm">Bombay halwa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Dry fruit halwa"><span class="nm">Dry fruit halwa</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Bele holige"><span class="nm">Bele holige</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Coconut holige"><span class="nm">Coconut holige</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Badam holige"><span class="nm">Badam holige</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Karjur holige"><span class="nm">Karjur holige</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Dry fruit holige"><span class="nm">Dry fruit holige</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Pineapple holige"><span class="nm">Pineapple holige</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Chiroti"><span class="nm">Chiroti</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Peni"><span class="nm">Peni</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Gulab jamoon"><span class="nm">Gulab jamoon</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Dry jamoon"><span class="nm">Dry jamoon</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Kala jamoon"><span class="nm">Kala jamoon</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Malai jamoon"><span class="nm">Malai jamoon</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Jamoon rabdi"><span class="nm">Jamoon rabdi</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Rasagulla"><span class="nm">Rasagulla</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Orange rasagulla"><span class="nm">Orange rasagulla</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Strawberry rasagulla"><span class="nm">Strawberry rasagulla</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Kiwi rasagulla"><span class="nm">Kiwi rasagulla</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Rasmalai"><span class="nm">Rasmalai</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Angoor rasmalai"><span class="nm">Angoor rasmalai</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Cham cham"><span class="nm">Cham cham</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Malai sandwich"><span class="nm">Malai sandwich</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Basundi"><span class="nm">Basundi</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Champakali"><span class="nm">Champakali</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Chandrakala"><span class="nm">Chandrakala</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Suryakala"><span class="nm">Suryakala</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Badusha"><span class="nm">Badusha</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Jahangir"><span class="nm">Jahangir</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Mysore pak"><span class="nm">Mysore pak</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Kaju kathli"><span class="nm">Kaju kathli</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Kaju roll"><span class="nm">Kaju roll</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Badam barfi"><span class="nm">Badam barfi</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Coconut barfi"><span class="nm">Coconut barfi</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Dates barfi"><span class="nm">Dates barfi</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Anjur barfi"><span class="nm">Anjur barfi</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Doodh peda"><span class="nm">Doodh peda</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Mango peda"><span class="nm">Mango peda</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Besan laddu"><span class="nm">Besan laddu</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Ghee laddu"><span class="nm">Ghee laddu</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Motichur laddu"><span class="nm">Motichur laddu</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Dry fruit laddu"><span class="nm">Dry fruit laddu</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Boondi laddu"><span class="nm">Boondi laddu</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Papaya roll"><span class="nm">Papaya roll</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Three rose sweet"><span class="nm">Three rose sweet</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Soan papdi"><span class="nm">Soan papdi</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Jilebi"><span class="nm">Jilebi</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Hot jilebi with kesar honey"><span class="nm">Hot jilebi with kesar honey</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Pineapple jilebi"><span class="nm">Pineapple jilebi</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Kesari bath"><span class="nm">Kesari bath</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Dry fruit kesari bath"><span class="nm">Dry fruit kesari bath</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="15" data-p="0" data-n="Pineapple kesari bath"><span class="nm">Pineapple kesari bath</span><span class="pr">included</span></label></li>
+</ul>
+<h2>Ice cream<span class="cnt" id="c16">0</span></h2>
+<ul>
+<li><label><input type="checkbox" data-s="16" data-p="0" data-n="Hot jamoon with ice"><span class="nm">Hot jamoon with ice</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="16" data-p="0" data-n="Hot jilebi with ice"><span class="nm">Hot jilebi with ice</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="16" data-p="0" data-n="Fruit salad with ice"><span class="nm">Fruit salad with ice</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="16" data-p="0" data-n="Fresh fruit with ice"><span class="nm">Fresh fruit with ice</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="16" data-p="0" data-n="Hot chocolate with ice"><span class="nm">Hot chocolate with ice</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="16" data-p="0" data-n="Carrot halwa with ice"><span class="nm">Carrot halwa with ice</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="16" data-p="0" data-n="Jelly with ice"><span class="nm">Jelly with ice</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="16" data-p="0" data-n="Brownie with ice cream"><span class="nm">Brownie with ice cream</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="16" data-p="0" data-n="Cone ice"><span class="nm">Cone ice</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="16" data-p="0" data-n="Slice ice cream"><span class="nm">Slice ice cream</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="16" data-p="80" data-n="Gud bud"><span class="nm">Gud bud</span><span class="pr paid">+₹80</span></label></li>
+<li><label><input type="checkbox" data-s="16" data-p="80" data-n="Golden cherry"><span class="nm">Golden cherry</span><span class="pr paid">+₹80</span></label></li>
+</ul>
+<h2>Papad, pickle and chutney<span class="cnt" id="c17">0</span></h2>
+<ul>
+<li><label><input type="checkbox" data-s="17" data-p="0" data-n="Rice papad"><span class="nm">Rice papad</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="17" data-p="0" data-n="Uddin papad"><span class="nm">Uddin papad</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="17" data-p="0" data-n="Coconut papad"><span class="nm">Coconut papad</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="17" data-p="0" data-n="Masala papad"><span class="nm">Masala papad</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="17" data-p="0" data-n="Sandige"><span class="nm">Sandige</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="17" data-p="0" data-n="Shavige sandige"><span class="nm">Shavige sandige</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="17" data-p="0" data-n="Onion sandige"><span class="nm">Onion sandige</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="17" data-p="0" data-n="Mango thokku"><span class="nm">Mango thokku</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="17" data-p="0" data-n="Lemon thokku"><span class="nm">Lemon thokku</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="17" data-p="0" data-n="Midi thokku"><span class="nm">Midi thokku</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="17" data-p="0" data-n="Tamarind thokku"><span class="nm">Tamarind thokku</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="17" data-p="0" data-n="Coconut chutney"><span class="nm">Coconut chutney</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="17" data-p="0" data-n="Pudina chutney"><span class="nm">Pudina chutney</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="17" data-p="0" data-n="Green chutney"><span class="nm">Green chutney</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="17" data-p="0" data-n="Red chutney"><span class="nm">Red chutney</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="17" data-p="0" data-n="Tomato chutney"><span class="nm">Tomato chutney</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="17" data-p="0" data-n="Kothambari chutney"><span class="nm">Kothambari chutney</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="17" data-p="0" data-n="Kadle bele chutney"><span class="nm">Kadle bele chutney</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="17" data-p="0" data-n="Ginger chutney"><span class="nm">Ginger chutney</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="17" data-p="0" data-n="Chutney pudi"><span class="nm">Chutney pudi</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="17" data-p="0" data-n="Ghee"><span class="nm">Ghee</span><span class="pr">included</span></label></li>
+</ul>
+<h2>Counters and extras<span class="cnt" id="c18">0</span></h2>
+<p class="hint">These add to the price per plate</p>
+<ul>
+<li><label><input type="checkbox" data-s="18" data-p="16" data-n="Beeda with banana"><span class="nm">Beeda with banana</span><span class="pr paid">+₹16</span></label></li>
+<li><label><input type="checkbox" data-s="18" data-p="50" data-n="Thambula"><span class="nm">Thambula</span><span class="pr paid">+₹50</span></label></li>
+<li><label><input type="checkbox" data-s="18" data-p="0" data-n="Cut fruit stall"><span class="nm">Cut fruit stall</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="18" data-p="0" data-n="Pan stall live"><span class="nm">Pan stall live</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="18" data-p="0" data-n="Magai pan"><span class="nm">Magai pan</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="18" data-p="0" data-n="Kolkatha pan"><span class="nm">Kolkatha pan</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="18" data-p="0" data-n="Khajur pan"><span class="nm">Khajur pan</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="18" data-p="0" data-n="Cotton candy"><span class="nm">Cotton candy</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="18" data-p="0" data-n="Popcorn"><span class="nm">Popcorn</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="18" data-p="0" data-n="Gola ice"><span class="nm">Gola ice</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="18" data-p="0" data-n="Salad counter"><span class="nm">Salad counter</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="18" data-p="0" data-n="Chocolate fountain"><span class="nm">Chocolate fountain</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="18" data-p="0" data-n="Mini pizza"><span class="nm">Mini pizza</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="18" data-p="50" data-n="Pasta"><span class="nm">Pasta</span><span class="pr paid">+₹50</span></label></li>
+<li><label><input type="checkbox" data-s="18" data-p="0" data-n="Pineapple pastry"><span class="nm">Pineapple pastry</span><span class="pr">included</span></label></li>
+<li><label><input type="checkbox" data-s="18" data-p="25" data-n="Veg puff"><span class="nm">Veg puff</span><span class="pr paid">+₹25</span></label></li>
+<li><label><input type="checkbox" data-s="18" data-p="25" data-n="Bread butter jam"><span class="nm">Bread butter jam</span><span class="pr paid">+₹25</span></label></li>
+<li><label><input type="checkbox" data-s="18" data-p="30" data-n="Piece cake"><span class="nm">Piece cake</span><span class="pr paid">+₹30</span></label></li>
+<li><label><input type="checkbox" data-s="18" data-p="30" data-n="Mangalore buns"><span class="nm">Mangalore buns</span><span class="pr paid">+₹30</span></label></li>
+<li><label><input type="checkbox" data-s="18" data-p="40" data-n="Veg grill sandwich"><span class="nm">Veg grill sandwich</span><span class="pr paid">+₹40</span></label></li>
+<li><label><input type="checkbox" data-s="18" data-p="35" data-n="Mini burger"><span class="nm">Mini burger</span><span class="pr paid">+₹35</span></label></li>
+<li><label><input type="checkbox" data-s="18" data-p="0" data-n="Bisleri water half litre"><span class="nm">Bisleri water half litre</span><span class="pr">included</span></label></li>
+</ul>
+<div id="tot">
+<div class="row"><span>Per plate</span><span id="pp">₹0</span></div>
+<div class="row"><span id="gl">400 guests</span><span id="sb">₹0</span></div>
+<div class="row big"><span>Total with GST</span><span id="tt">₹0</span></div>
+<button id="btn" type="button">Show my selection to copy</button>
+<textarea id="out" readonly placeholder="Your selection will appear here"></textarea>
+</div></div>
+<script>
+var P=[0, 30, 160, 180, 180, 180, 180, 230, 250, 250, 300, 350, 350, 400, 430, 440, 450, 460, 480, 480, 490, 540, 550, 550, 580, 600, 750, 800, 850, 950];
+var PN=["Not booked", "Juice only", "Breakfast basic", "Corporate breakfast", "Snacks", "Chats", "Hi-tea", "Breakfast", "Breakfast, pick your own", "Combined breakfast", "Breakfast, north and south", "South Indian leaf lunch", "South Indian buffet", "Corporate lunch", "North Indian buffet", "Marriage menu 1 lunch", "Marriage menu 2 lunch", "Leaf lunch, south rice", "Leaf lunch, Mangalore", "Leaf lunch, Jolada Rotti", "Marriage menu 4", "Plantain leaf lunch", "Marriage menu 2 dinner", "North and south buffet 1", "Mangalore traditional", "South Indian traditional", "Grand Buffet 1", "Grand Buffet south and north", "Grand Buffet 2", "Grand Buffet 3"];
+var SN=["24th morning", "24th lunch", "24th evening snacks", "24th reception", "25th breakfast", "25th lunch"];
+var MN=["Welcome drinks", "Idly", "Dosa", "Roti and bread", "Vada, bonda and bajji", "Rice and biryani", "Payasa", "Kosambari", "Palya", "Sambar, rasam and huli", "Curry and gravy", "Soup", "Starters", "Chats", "Chinese", "Sweets", "Ice cream", "Papad, pickle and chutney", "Counters and extras"];
+function rs(n){return "\u20B9"+Math.round(n).toLocaleString("en-IN");}
+function calc(){
+ var base=P[+document.getElementById("pkg").value]||0;
+ var n=+document.getElementById("gno").value||0,ex=0,c={};
+ var b=document.querySelectorAll("input[type=checkbox]");
+ for(var i=0;i<b.length;i++){if(b[i].checked){ex+=+b[i].getAttribute("data-p");
+  var s=b[i].getAttribute("data-s");c[s]=(c[s]||0)+1;}}
+ for(var j=0;j<MN.length;j++){var el=document.getElementById("c"+j);if(el)el.textContent=c[j]||0;}
+ var per=base+ex;
+ document.getElementById("pp").textContent=rs(per);
+ document.getElementById("gl").textContent=n.toLocaleString("en-IN")+" guests";
+ document.getElementById("sb").textContent=rs(per*n);
+ document.getElementById("tt").textContent=rs(per*n*1.05);
+}
+document.addEventListener("change",calc);
+document.addEventListener("input",calc);
+document.getElementById("btn").onclick=function(){
+ var pi=+document.getElementById("pkg").value,base=P[pi]||0;
+ var n=+document.getElementById("gno").value||0,ex=0;
+ var t=SN[+document.getElementById("ses").value]+" \u2014 "+PN[pi]+"\n"+n+" guests\n\n";
+ for(var j=0;j<MN.length;j++){
+  var picks=[],b=document.querySelectorAll('input[data-s="'+j+'"]');
+  for(var i=0;i<b.length;i++){if(b[i].checked){var p=+b[i].getAttribute("data-p");ex+=p;
+   picks.push(b[i].getAttribute("data-n")+(p?" (+\u20B9"+p+")":""));}}
+  if(picks.length)t+=MN[j].toUpperCase()+"\n"+picks.join("\n")+"\n\n";
+ }
+ var per=base+ex;
+ t+="Package \u20B9"+base+" per plate\n";
+ if(ex)t+="Extras \u20B9"+ex+" per plate\n";
+ t+="Per plate \u20B9"+per+"\nFor "+n+" guests \u20B9"+Math.round(per*n).toLocaleString("en-IN");
+ t+="\nWith 5% GST \u20B9"+Math.round(per*n*1.05).toLocaleString("en-IN");
+ var o=document.getElementById("out");o.value=t;o.select();
+ try{document.execCommand("copy");this.textContent="Copied \u2014 paste into WhatsApp";}
+ catch(e){this.textContent="Now press and hold the box, then Copy";}
+ var me=this;setTimeout(function(){me.textContent="Show my selection to copy";},5000);
+};
+calc();
+</script></body></html>
